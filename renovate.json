@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
-    "Renovate owns: tool pins in ci/setup-tools.sh (regex), the npm lockfile for the SBOM tool in ci/sbom-npm (npm), pre-commit hook revs, the python-version in workflows (regex) and the digest-pinned base image in ci/docker/Dockerfile (dockerfile).",
+    "Renovate owns: tool pins in ci/setup-tools.sh (regex), the lockfiles for the SBOM tools in ci/sbom-npm (npm) and ci/sbom-php (composer), pre-commit hook revs, the python-version in workflows (regex) and the digest-pinned base image in ci/docker/Dockerfile (dockerfile).",
     "GitHub Actions SHA pins are owned by Dependabot (.github/dependabot.yml), so the github-actions manager stays disabled here.",
     "test-*/ fixtures are pinned by hand and deliberately never auto-updated (ignorePaths).",
     "Every update waits 7 days after release (minimumReleaseAge). git-refs has no release timestamps, so the semgrep-rules ref is not held back."
@@ -13,6 +13,7 @@
     "custom.regex",
     "pre-commit",
     "npm",
+    "composer",
     "dockerfile"
   ],
   "ignorePaths": [
@@ -81,9 +82,10 @@
       "pinDigests": true
     },
     {
-      "description": "The SBOM tool lockfile: exact versions only, refresh the lockfile so transitive deps stay pinned",
+      "description": "The SBOM tool lockfiles: exact versions only, refresh the lockfile so transitive deps stay pinned",
       "matchManagers": [
-        "npm"
+        "npm",
+        "composer"
       ],
       "rangeStrategy": "pin"
     }

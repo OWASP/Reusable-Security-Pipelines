@@ -4,7 +4,7 @@ SCA works with any language. Adding one means teaching `ci/setup-tools.sh` how t
 produce a CycloneDX SBOM for it. The scanners never change, because they only ever see
 an SBOM.
 
-Built in today: `maven`, `npm`, `golang`, `generic`, `none`.
+Built in today: `maven`, `npm`, `golang`, `php`, `generic`, `none`.
 
 ---
 

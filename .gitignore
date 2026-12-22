@@ -4,3 +4,4 @@ target/
 semgrep-rules
 exp/
 node_modules/
+vendor/

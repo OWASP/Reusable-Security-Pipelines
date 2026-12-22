@@ -56,7 +56,7 @@ Two mandatory settings, what to scan and which ecosystem it is:
 ```yaml
     env:
       PROJECT: .
-      ECOSYSTEM: maven          # maven | npm | golang | generic | none
+      ECOSYSTEM: maven          # maven | npm | golang | php | generic | none
 ```
 
 ```yaml
@@ -77,7 +77,8 @@ Two mandatory settings, what to scan and which ecosystem it is:
 
 `ubuntu-latest` already ships the toolchains these pipelines resolve with. On the
 Ubuntu 24.04 runner image that currently means Node.js 22 and npm 10, Go, Temurin JDK
-17 with Maven 3.9, and Python 3.12. So for a normal npm, Maven or Go project the
+17 with Maven 3.9, PHP 8.3 with Composer 2, and Python 3.12. So for a normal npm,
+Maven, Go or PHP project the
 dependency resolution inside `setup-tools.sh` works with no `actions/setup-node`,
 `actions/setup-java` or `actions/setup-go` step at all. None of the three production
 adoptions linked from the README use one.
@@ -103,6 +104,7 @@ runner image changes.
 | `maven` | `~/.m2/repository` | `pom.xml` |
 | `npm` | `~/.npm` | `package-lock.json` |
 | `golang` | `~/go/pkg/mod`, `~/.cache/go-build` | `go.sum` |
+| `php` | `~/.cache/composer`, only the SBOM plugin is downloaded | `ci/sbom-php/composer.lock` |
 | `generic` | none, nothing is resolved | |
 
 ```yaml

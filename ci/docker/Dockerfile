@@ -49,16 +49,22 @@ ENTRYPOINT ["python3", "/app/ci/sast_scan.py"]
 
 # =============================================================================
 # Stage: sca-toolbox -- Trivy + OSV-Scanner + Trivy DB + build toolchains
-#                       for the SBOM step (Maven, Go). Node/npm is not installed.
+#                       for the SBOM step (Maven, npm, Go, PHP).
 # =============================================================================
 FROM toolbox-base AS sca-toolbox
 
-# Build toolchains needed by `setup-tools.sh --sbom-ecosystem <maven|golang>`.
+# Build toolchains needed by `setup-tools.sh --sbom-ecosystem <maven|npm|golang|php>`.
 # cyclonedx-gomod is a prebuilt, SHA256-verified release binary, but it shells out
 # to `go` to resolve modules, so the Go toolchain must be present here.
+# cyclonedx-php-composer needs PHP >= 8.3, which is what Ubuntu 24.04 ships, and
+# ext-dom/ext-libxml from php-xml.
 RUN apt-get update && apt-get install -y --no-install-recommends \
       maven npm golang-go \
+      php-cli php-xml composer unzip \
     && rm -rf /var/lib/apt/lists/*
+
+# The toolbox runs as root, and Composer otherwise warns about it on every call.
+ENV COMPOSER_ALLOW_SUPERUSER=1
 
 # Ubuntu's Go package defaults to GOTOOLCHAIN=local. `auto` lets Go fetch the
 # newer toolchain a project's go.mod demands, so projects on a newer Go than the

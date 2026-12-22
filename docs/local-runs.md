@@ -14,7 +14,7 @@ not have to install any scanner on your machine.
 make sast PROJECT=<dir>
 
 # SCA, resolve dependencies, build an SBOM, scan it
-make sca PROJECT=<dir> ECOSYSTEM=<maven|npm|golang|generic|none>
+make sca PROJECT=<dir> ECOSYSTEM=<maven|npm|golang|php|generic|none>
 
 # Container Scanning, the image must be built first
 docker build -t myapp:local ./my-service
