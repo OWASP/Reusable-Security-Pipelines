@@ -64,6 +64,7 @@ since the limit is counted against an address you do not control.
 | `maven` | `mvn dependency:resolve` |
 | `npm` | `npm ci` |
 | `golang` | `go mod download` |
+| `php` | none needed, `composer.lock` is already the resolved tree (`composer validate` checks it is current) |
 
 Once resolution has populated the local cache, the SBOM is generated from that cache
 and the generator makes no network calls of its own.

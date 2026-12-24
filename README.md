@@ -82,7 +82,7 @@ The minimum to edit:
 ```yaml
     env:
       PROJECT: .                    # folder to scan, relative to the repository root
-      ECOSYSTEM: maven              # SCA only: maven | npm | golang | generic | none
+      ECOSYSTEM: maven              # SCA only: maven | npm | golang | php | generic | none
       GATE_FAIL_THRESHOLD: "8.0"
       GATE_WARN_THRESHOLD: "5.0"
       SARIF_CATEGORY: sca-backend   # must be unique per job

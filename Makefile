@@ -2,7 +2,7 @@
 
 # Directory or image to scan, override on the CLI, e.g.:
 #   make sast PROJECT=./test-maven
-#   make sca PROJECT=./test-maven ECOSYSTEM=maven  (maven, npm, generic, golang)
+#   make sca PROJECT=./test-maven ECOSYSTEM=maven  (maven, npm, golang, php, generic)
 #   make container-scan IMAGE=test-maven:scan SCAN_TYPE=sca
 #   make container-scan IMAGE=test-maven:scan SCAN_TYPE=sast PROJECT=./test-maven
 
@@ -14,7 +14,7 @@ SCAN_TYPE ?=
 define USAGE
 Usage:
   make sast   PROJECT=<dir>
-  make sca    PROJECT=<dir> ECOSYSTEM=<maven|npm|golang|generic|none|...>
+  make sca    PROJECT=<dir> ECOSYSTEM=<maven|npm|golang|php|generic|none|...>
             more ecosystems: https://github.com/OWASP/Reusable-Security-Pipelines/blob/main/docs/new-ecosystem.md
   make container-scan IMAGE=<image> SCAN_TYPE=<sast|sca> [PROJECT=<dir>]  # PROJECT required when SCAN_TYPE=sast
 endef

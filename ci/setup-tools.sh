@@ -35,6 +35,8 @@ CYCLONEDX_MAVEN_VERSION="${CYCLONEDX_MAVEN_VERSION:-2.9.3}"
 
 # @cyclonedx/cyclonedx-npm is pinned, with its whole dependency tree, by the
 # sha512 integrity fields in sbom-npm/package-lock.json next to this script.
+# cyclonedx/cyclonedx-php-composer is pinned the same way, by the commit
+# references in sbom-php/composer.lock.
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # renovate: datasource=github-release-attachments depName=CycloneDX/cyclonedx-gomod
@@ -169,13 +171,15 @@ fi
 if [[ -r /etc/os-release ]]; then
   echo "  os: $(. /etc/os-release && echo "${PRETTY_NAME:-unknown}")"
 fi
-print_version java   java -version
-print_version maven  mvn -B --version
-print_version node   node --version
-print_version npm    npm --version
-print_version go     go version
-print_version docker docker --version
-print_version python python3 --version
+print_version java     java -version
+print_version maven    mvn -B --version
+print_version node     node --version
+print_version npm      npm --version
+print_version go       go version
+print_version php      php --version
+print_version composer composer --version --no-ansi
+print_version docker   docker --version
+print_version python   python3 --version
 
 # --- SBOM generation ----------------------------------------------------
 case "$SBOM_ECOSYSTEM" in
@@ -214,6 +218,27 @@ case "$SBOM_ECOSYSTEM" in
       "${CYCLONEDX_GOMOD_SHA256}"
     tar -xzf "${TMP_DIR}/${GOMOD_TARBALL}" -C "${TMP_DIR}" cyclonedx-gomod
     "${TMP_DIR}/cyclonedx-gomod" mod -json -output target/bom.json
+    ;;
+  php|composer)
+    echo "Generating SBOM for PHP (Composer) project"
+    if [[ ! -f composer.lock ]]; then
+      echo "[setup-tools] composer.lock not found in $(pwd). Commit it, or run 'composer update --no-install' to create it." >&2
+      exit 1
+    fi
+    # Run on a copy of the manifests so Composer ignores any local vendor/ plugins.
+    PHP_MANIFEST_DIR="${TMP_DIR}/php-manifest"
+    mkdir -p "${PHP_MANIFEST_DIR}" target
+    cp composer.json composer.lock "${PHP_MANIFEST_DIR}/"
+    # Fail if composer.lock is out of sync with composer.json.
+    composer validate --working-dir="${PHP_MANIFEST_DIR}" \
+      --no-check-publish --no-check-all --no-interaction --no-ansi
+    # Install the pinned CycloneDX plugin into ci/sbom-php without touching the project.
+    export COMPOSER_CACHE_DIR="${COMPOSER_CACHE_DIR:-${HOME}/.cache/composer}"
+    COMPOSER_HOME="${SCRIPT_DIR}/sbom-php" composer global install \
+      --no-dev --no-scripts --no-interaction --no-progress --no-ansi --prefer-dist
+    COMPOSER_HOME="${SCRIPT_DIR}/sbom-php" composer CycloneDX:make-sbom \
+      --working-dir="${PHP_MANIFEST_DIR}" --output-format=JSON \
+      --output-file="$(pwd)/target/bom.json" --no-interaction --no-ansi
     ;;
   generic|auto)
     echo "Generating SBOM via generic Trivy filesystem scan (less accurate)"

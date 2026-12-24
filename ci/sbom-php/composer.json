@@ -1,0 +1,18 @@
+{
+  "config": {
+    "allow-plugins": {
+      "cyclonedx/cyclonedx-php-composer": true
+    },
+    "platform": {
+      "php": "8.6.1"
+    },
+    "sort-packages": true
+  },
+  "description": "Pins cyclonedx/cyclonedx-php-composer and its full dependency tree via composer.lock. Installed by ci/setup-tools.sh as a global Composer plugin, with COMPOSER_HOME pointed at this folder.",
+  "license": "MIT",
+  "name": "owasp/sbom-php-tool",
+  "require": {
+    "cyclonedx/cyclonedx-php-composer": "7.0.0"
+  },
+  "type": "project"
+}

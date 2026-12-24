@@ -33,7 +33,7 @@ an existing project with a backlog of findings. Start permissive, then tighten.
 | Variable | Default | Purpose |
 |---|---|---|
 | `PROJECT` | | Folder to scan, relative to the repository root |
-| `ECOSYSTEM` | `none` | SCA only: `maven`, `npm`, `golang`, `generic`, `none` |
+| `ECOSYSTEM` | `none` | SCA only: `maven`, `npm`, `golang`, `php`, `generic`, `none` |
 | `SARIF_CATEGORY` | | Security tab category, must be unique per job |
 | `ARTIFACT_NAME` | | Workflow artifact name, must be unique per job |
 
